@@ -1,0 +1,17 @@
+﻿# Backend
+pilote/target/
+*.class
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Environnement
+.env
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
