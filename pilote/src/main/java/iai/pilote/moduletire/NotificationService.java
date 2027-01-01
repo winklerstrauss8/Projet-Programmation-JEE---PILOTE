@@ -27,6 +27,14 @@ public class NotificationService {
             String message,
             String cleRappel) {
 
+        if (notificationRepository.existsByDestinataireIdAndCleRappel(
+                destinataireId,
+                cleRappel)) {
+            throw new NotificationDoublonException(
+                    destinataireId,
+                    cleRappel);
+        }
+
         Notification notification = new Notification();
         notification.setDestinataireId(destinataireId);
         notification.setType(type);
