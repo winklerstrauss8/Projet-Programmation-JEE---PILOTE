@@ -5,6 +5,11 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.PrimaryKeyJoinColumn;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
+import iai.pilote.config.AuditEntityListener;
+import jakarta.persistence.EntityListeners;
+
+@EntityListeners(AuditEntityListener.class)
+
 
 @Entity
 @Table(name = "collaborateur")

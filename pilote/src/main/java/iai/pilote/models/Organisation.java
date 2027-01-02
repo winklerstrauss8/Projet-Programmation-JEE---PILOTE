@@ -11,6 +11,11 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+import iai.pilote.config.AuditEntityListener;
+import jakarta.persistence.EntityListeners;
+
+@EntityListeners(AuditEntityListener.class)
+
 @Entity
 @Table(name = "organisation")
 public class Organisation {

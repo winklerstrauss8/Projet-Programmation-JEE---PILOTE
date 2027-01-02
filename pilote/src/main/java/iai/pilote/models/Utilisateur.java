@@ -10,6 +10,11 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
+import iai.pilote.config.AuditEntityListener;
+import jakarta.persistence.EntityListeners;
+
+@EntityListeners(AuditEntityListener.class)
+
 
 @Entity
 @Table(name = "utilisateur")
