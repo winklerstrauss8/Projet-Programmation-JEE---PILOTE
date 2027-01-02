@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -28,5 +30,18 @@ public class AuthentificationController {
                 request.motDePasse());
 
         return ResponseEntity.ok(response);
+    }
+    @PostMapping("/changer-mot-de-passe")
+    public ResponseEntity<Void> changerMotDePasse(
+            @AuthenticationPrincipal Jwt jwt,
+            @Valid @RequestBody ChangementMotDePasseRequest request) {
+
+        authentificationService.changerMotDePasse(
+                jwt.getSubject(),
+                request.motDePasseActuel(),
+                request.nouveauMotDePasse(),
+                request.confirmationMotDePasse());
+
+        return ResponseEntity.noContent().build();
     }
 }

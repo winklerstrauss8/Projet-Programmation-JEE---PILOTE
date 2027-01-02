@@ -16,4 +16,12 @@ public class AuthentificationExceptionHandler {
                 HttpStatus.UNAUTHORIZED,
                 exception.getMessage());
     }
+    @ExceptionHandler(MotDePasseInvalideException.class)
+    public ProblemDetail gererMotDePasseInvalide(
+            MotDePasseInvalideException exception) {
+
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                exception.getMessage());
+    }    
 }

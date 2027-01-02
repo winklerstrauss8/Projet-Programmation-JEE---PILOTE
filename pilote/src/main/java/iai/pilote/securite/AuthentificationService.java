@@ -49,4 +49,40 @@ public class AuthentificationService {
                 utilisateur.getRoleGlobal().name(),
                 utilisateur.isDoitChangerMotDePasse());
     }
+    @Transactional
+    public void changerMotDePasse(
+            String username,
+            String motDePasseActuel,
+            String nouveauMotDePasse,
+            String confirmationMotDePasse) {
+
+        Utilisateur utilisateur = utilisateurRepository
+                .findByUsername(username)
+                .orElseThrow(IdentifiantsInvalidesException::new);
+
+        if (!utilisateur.isActif()
+                || !passwordEncoder.matches(
+                        motDePasseActuel,
+                        utilisateur.getMotDePasseHash())) {
+            throw new IdentifiantsInvalidesException();
+        }
+
+        if (!nouveauMotDePasse.equals(confirmationMotDePasse)) {
+            throw new MotDePasseInvalideException(
+                    "La confirmation ne correspond pas au nouveau mot de passe.");
+        }
+
+        if (passwordEncoder.matches(
+                nouveauMotDePasse,
+                utilisateur.getMotDePasseHash())) {
+            throw new MotDePasseInvalideException(
+                    "Le nouveau mot de passe doit être différent de l'ancien.");
+        }
+
+        utilisateur.setMotDePasseHash(
+                passwordEncoder.encode(nouveauMotDePasse));
+        utilisateur.setDoitChangerMotDePasse(false);
+
+        utilisateurRepository.save(utilisateur);
+    }
 }
