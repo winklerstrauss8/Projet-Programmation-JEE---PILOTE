@@ -39,19 +39,21 @@ public class JwtService {
                 jwtProperties.getExpirationSeconds(),
                 ChronoUnit.SECONDS);
 
-        JwtClaimsSet claims = JwtClaimsSet.builder()
+        JwtClaimsSet.Builder claimsBuilder = JwtClaimsSet.builder()
                 .subject(utilisateur.getUsername())
                 .claim("role", utilisateur.getRoleGlobal().name())
-                .claim("organisationId", utilisateur.getOrganisationId())
                 .claim(
                         "doitChangerMotDePasse",
                         utilisateur.isDoitChangerMotDePasse())
                 .issuedAt(maintenant)
-                .expiresAt(expiration)
-                .build();
+                .expiresAt(expiration);
+
+        if (utilisateur.getOrganisationId() != null) {
+            claimsBuilder.claim("organisationId", utilisateur.getOrganisationId());
+        }
 
         return jwtEncoder
-                .encode(JwtEncoderParameters.from(claims))
+                .encode(JwtEncoderParameters.from(claimsBuilder.build()))
                 .getTokenValue();
     }
 }
