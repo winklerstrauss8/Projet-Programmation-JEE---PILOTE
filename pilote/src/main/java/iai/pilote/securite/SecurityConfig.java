@@ -35,6 +35,10 @@ public class SecurityConfig {
                     .hasAnyRole("DIRECTION", "COLLABORATEUR")
                     .requestMatchers(HttpMethod.GET, "/api/v1/organisations/**")
                     .authenticated()
+                    .requestMatchers(HttpMethod.POST, "/api/v1/contacts")
+                    .hasAnyRole("DIRECTION", "COLLABORATEUR")
+                    .requestMatchers(HttpMethod.GET, "/api/v1/contacts/**")
+                    .authenticated()
                     .anyRequest()
                     .authenticated())
             .oauth2ResourceServer(oauth2 -> oauth2
