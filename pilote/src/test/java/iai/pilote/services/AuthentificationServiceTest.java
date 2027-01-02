@@ -79,12 +79,12 @@ class AuthentificationServiceTest {
                 "josiane",
                 "MotDePasse123!");
 
-        assertEquals("TOKEN_JWT", response.token());
+        assertEquals("TOKEN_JWT", response.accessToken());
         assertEquals("Bearer", response.type());
         assertEquals(3600, response.expiresIn());
         assertEquals("josiane", response.username());
         assertEquals("COLLABORATEUR", response.role());
-        assertTrue(response.doitChangerMotDePasse());
+        assertTrue(response.mustChangePassword());
     }
 
     @Test

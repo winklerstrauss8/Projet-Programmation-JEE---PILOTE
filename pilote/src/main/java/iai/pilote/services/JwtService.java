@@ -1,22 +1,19 @@
 package iai.pilote.services;
 
-import iai.pilote.services.JwtService;
-
-import iai.pilote.config.JwtProperties;
-
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
 import javax.crypto.spec.SecretKeySpec;
 
+import iai.pilote.config.JwtProperties;
+import iai.pilote.models.Utilisateur;
+
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.stereotype.Service;
-
-import iai.pilote.models.Utilisateur;
 
 @Service
 public class JwtService {
@@ -45,6 +42,10 @@ public class JwtService {
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .subject(utilisateur.getUsername())
                 .claim("role", utilisateur.getRoleGlobal().name())
+                .claim("organisationId", utilisateur.getOrganisationId())
+                .claim(
+                        "doitChangerMotDePasse",
+                        utilisateur.isDoitChangerMotDePasse())
                 .issuedAt(maintenant)
                 .expiresAt(expiration)
                 .build();

@@ -1,19 +1,18 @@
 package iai.pilote.dto;
 
-import iai.pilote.dto.ChangementMotDePasseRequest;
-
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record ChangementMotDePasseRequest(
+        @NotBlank String motDePasseActuel,
 
         @NotBlank
-        String motDePasseActuel,
-
-        @NotBlank
-        @Size(min = 8, max = 100)
+        @Size(min = 10, message = "Le mot de passe doit contenir au moins 10 caractères")
+        @Pattern(regexp = "^(?=.*[A-Z])(?=.*\\d).+$",
+                 message = "Le mot de passe doit contenir au moins une majuscule et un chiffre")
         String nouveauMotDePasse,
 
-        @NotBlank
-        String confirmationMotDePasse) {
+        @NotBlank String confirmationMotDePasse) {
 }
+

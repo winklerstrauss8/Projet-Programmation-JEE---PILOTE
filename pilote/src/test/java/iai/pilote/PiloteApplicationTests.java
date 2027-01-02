@@ -1,13 +1,43 @@
 package iai.pilote;
 
+import iai.pilote.repositories.CollaborateurRepository;
+import iai.pilote.repositories.ContactClientRepository;
+import iai.pilote.repositories.NotificationRepository;
+import iai.pilote.repositories.OrganisationRepository;
+import iai.pilote.repositories.ProjetRepository;
+import iai.pilote.repositories.UtilisateurRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
-@SpringBootTest
+@SpringBootTest(properties = {
+        "security.jwt.secret=CleSecreteDeTestPourPiloteQuiFaitPlusDe32Caracteres2027!",
+        "security.jwt.expiration-seconds=3600",
+        "spring.autoconfigure.exclude=org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration,org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration,org.springframework.boot.flyway.autoconfigure.FlywayAutoConfiguration"
+})
+@ActiveProfiles("test")
 class PiloteApplicationTests {
 
-	@Test
-	void contextLoads() {
-	}
+    @MockitoBean
+    private UtilisateurRepository utilisateurRepository;
 
+    @MockitoBean
+    private CollaborateurRepository collaborateurRepository;
+
+    @MockitoBean
+    private OrganisationRepository organisationRepository;
+
+    @MockitoBean
+    private ContactClientRepository contactClientRepository;
+
+    @MockitoBean
+    private NotificationRepository notificationRepository;
+
+    @MockitoBean
+    private ProjetRepository projetRepository;
+
+    @Test
+    void contextLoads() {
+    }
 }

@@ -3,6 +3,8 @@ package iai.pilote.services;
 import iai.pilote.services.AuthentificationService;
 
 import iai.pilote.dto.LoginResponse;
+import iai.pilote.dto.UtilisateurMeResponse;
+
 
 import iai.pilote.services.JwtService;
 
@@ -61,6 +63,16 @@ public class AuthentificationService {
                 utilisateur.getRoleGlobal().name(),
                 utilisateur.isDoitChangerMotDePasse());
     }
+        @Transactional(readOnly = true)
+    public UtilisateurMeResponse obtenirProfil(String username) {
+        Utilisateur utilisateur = utilisateurRepository
+                .findByUsername(username)
+                .orElseThrow(IdentifiantsInvalidesException::new);
+
+        return UtilisateurMeResponse.fromEntity(utilisateur);
+    }
+
+
     @Transactional
     public void changerMotDePasse(
             String username,

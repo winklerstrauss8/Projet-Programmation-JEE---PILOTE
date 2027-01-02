@@ -1,6 +1,7 @@
 package iai.pilote.repositories;
 
-import iai.pilote.repositories.ContactClientRepository;
+import java.util.List;
+import java.util.Optional;
 
 import iai.pilote.models.ContactClient;
 
@@ -10,4 +11,10 @@ public interface ContactClientRepository
         extends JpaRepository<ContactClient, Long> {
 
     boolean existsByEmail(String email);
+
+    List<ContactClient> findByOrganisationId(Long organisationId);
+
+    Optional<ContactClient> findByIdContactClientAndOrganisationId(
+            Long idContactClient,
+            Long organisationId);
 }

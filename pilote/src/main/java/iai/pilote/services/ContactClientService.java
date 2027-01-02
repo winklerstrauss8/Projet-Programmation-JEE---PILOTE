@@ -1,21 +1,15 @@
 package iai.pilote.services;
 
-import iai.pilote.repositories.ContactClientRepository;
-
-import iai.pilote.repositories.OrganisationRepository;
-
-import iai.pilote.services.ContactClientService;
-
-import iai.pilote.exceptions.ContactClientIntrouvableException;
-
-import iai.pilote.exceptions.OrganisationIntrouvableException;
-
-import iai.pilote.exceptions.ContactClientExistantException;
-
-import iai.pilote.models.ContactClient;
-
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.util.List;
+
+import iai.pilote.exceptions.ContactClientExistantException;
+import iai.pilote.exceptions.ContactClientIntrouvableException;
+import iai.pilote.exceptions.OrganisationIntrouvableException;
+import iai.pilote.models.ContactClient;
+import iai.pilote.repositories.ContactClientRepository;
+import iai.pilote.repositories.OrganisationRepository;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -67,8 +61,41 @@ public class ContactClientService {
     }
 
     @Transactional(readOnly = true)
+    public List<ContactClient> listerTousLesContacts() {
+        return contactClientRepository.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public List<ContactClient> listerContactsParOrganisation(
+            Long organisationId) {
+        if (organisationId == null) {
+            return List.of();
+        }
+
+        return contactClientRepository.findByOrganisationId(organisationId);
+    }
+
+    @Transactional(readOnly = true)
     public ContactClient lireContactClient(Long idContactClient) {
         return contactClientRepository.findById(idContactClient)
-                .orElseThrow(() -> new ContactClientIntrouvableException(idContactClient));
+                .orElseThrow(
+                        () -> new ContactClientIntrouvableException(idContactClient));
+    }
+
+    @Transactional(readOnly = true)
+    public ContactClient lireContactClient(
+            Long idContactClient,
+            Long organisationId) {
+
+        if (organisationId == null) {
+            throw new ContactClientIntrouvableException(idContactClient);
+        }
+
+        return contactClientRepository
+                .findByIdContactClientAndOrganisationId(
+                        idContactClient,
+                        organisationId)
+                .orElseThrow(
+                        () -> new ContactClientIntrouvableException(idContactClient));
     }
 }

@@ -1,14 +1,11 @@
 package iai.pilote.services;
 
+import iai.pilote.exceptions.OrganisationIntrouvableException;
 import iai.pilote.exceptions.UtilisateurExistantException;
-
-import iai.pilote.services.UtilisateurService;
-
-import iai.pilote.models.Utilisateur;
-
-import iai.pilote.repositories.UtilisateurRepository;
-
 import iai.pilote.models.RoleGlobal;
+import iai.pilote.models.Utilisateur;
+import iai.pilote.repositories.OrganisationRepository;
+import iai.pilote.repositories.UtilisateurRepository;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -18,12 +15,15 @@ import org.springframework.transaction.annotation.Transactional;
 public class UtilisateurService {
 
     private final UtilisateurRepository utilisateurRepository;
+    private final OrganisationRepository organisationRepository;
     private final PasswordEncoder passwordEncoder;
 
     public UtilisateurService(
             UtilisateurRepository utilisateurRepository,
+            OrganisationRepository organisationRepository,
             PasswordEncoder passwordEncoder) {
         this.utilisateurRepository = utilisateurRepository;
+        this.organisationRepository = organisationRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -34,16 +34,27 @@ public class UtilisateurService {
             String nom,
             String prenom,
             String email,
-            RoleGlobal roleGlobal) {
+            RoleGlobal roleGlobal,
+            Long organisationId) {
+
+        if (roleGlobal == RoleGlobal.CLIENT && organisationId == null) {
+            throw new IllegalArgumentException(
+                    "Une organisation est obligatoire pour un compte CLIENT.");
+        }
+
+        if (organisationId != null
+                && !organisationRepository.existsById(organisationId)) {
+            throw new OrganisationIntrouvableException(organisationId);
+        }
 
         if (utilisateurRepository.existsByUsername(username)) {
             throw new UtilisateurExistantException(
-                    "Le nom d'utilisateur existe dÃ©jÃ  : " + username);
+                    "Le nom d'utilisateur existe déjà : " + username);
         }
 
         if (utilisateurRepository.existsByEmail(email)) {
             throw new UtilisateurExistantException(
-                    "L'adresse courriel existe dÃ©jÃ  : " + email);
+                    "L'adresse courriel existe déjà : " + email);
         }
 
         Utilisateur utilisateur = new Utilisateur();
@@ -54,6 +65,7 @@ public class UtilisateurService {
         utilisateur.setPrenom(prenom);
         utilisateur.setEmail(email);
         utilisateur.setRoleGlobal(roleGlobal);
+        utilisateur.setOrganisationId(organisationId);
         utilisateur.setActif(true);
         utilisateur.setDoitChangerMotDePasse(true);
 

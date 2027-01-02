@@ -1,9 +1,5 @@
 package iai.pilote.models;
 
-import iai.pilote.models.Utilisateur;
-
-import iai.pilote.models.RoleGlobal;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -11,10 +7,13 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "utilisateur")
+@Inheritance(strategy = InheritanceType.JOINED)
 public class Utilisateur {
 
     @Id
@@ -36,6 +35,9 @@ public class Utilisateur {
 
     @Column(nullable = false, unique = true, length = 180)
     private String email;
+
+    @Column(name = "id_organisation")
+    private Long organisationId;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "role_global", nullable = false, length = 30)
@@ -92,6 +94,14 @@ public class Utilisateur {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public Long getOrganisationId() {
+        return organisationId;
+    }
+
+    public void setOrganisationId(Long organisationId) {
+        this.organisationId = organisationId;
     }
 
     public RoleGlobal getRoleGlobal() {

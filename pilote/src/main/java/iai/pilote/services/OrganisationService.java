@@ -1,17 +1,12 @@
 package iai.pilote.services;
 
-import iai.pilote.repositories.OrganisationRepository;
-
-import iai.pilote.exceptions.OrganisationExistanteException;
-
-import iai.pilote.models.Organisation;
-
-import iai.pilote.exceptions.OrganisationIntrouvableException;
-
-import iai.pilote.services.OrganisationService;
-
 import java.time.Clock;
 import java.time.LocalDateTime;
+
+import iai.pilote.exceptions.OrganisationExistanteException;
+import iai.pilote.exceptions.OrganisationIntrouvableException;
+import iai.pilote.models.Organisation;
+import iai.pilote.repositories.OrganisationRepository;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -54,6 +49,21 @@ public class OrganisationService {
     @Transactional(readOnly = true)
     public Organisation lireOrganisation(Long idOrganisation) {
         return organisationRepository.findById(idOrganisation)
-                .orElseThrow(() -> new OrganisationIntrouvableException(idOrganisation));
+                .orElseThrow(
+                        () -> new OrganisationIntrouvableException(idOrganisation));
+    }
+
+    @Transactional(readOnly = true)
+    public Organisation lireOrganisation(
+            Long idOrganisation,
+            Long organisationAutoriseeId) {
+
+        if (idOrganisation == null
+                || organisationAutoriseeId == null
+                || !idOrganisation.equals(organisationAutoriseeId)) {
+            throw new OrganisationIntrouvableException(idOrganisation);
+        }
+
+        return lireOrganisation(idOrganisation);
     }
 }
