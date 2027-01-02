@@ -66,4 +66,9 @@ public class OrganisationService {
 
         return lireOrganisation(idOrganisation);
     }
+    @Transactional(readOnly = true)
+    public java.util.List<Organisation> listerOrganisations() {
+        return organisationRepository.findAll();
+    }
+
 }
