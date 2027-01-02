@@ -3,6 +3,7 @@ package iai.pilote.moduletire;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.time.Clock;
@@ -13,6 +14,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
+import org.springframework.context.ApplicationEventPublisher;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
@@ -20,6 +22,9 @@ class NotificationServiceTest {
 
     @Mock
     private NotificationRepository notificationRepository;
+
+    @Mock
+    private ApplicationEventPublisher eventPublisher;
 
     private NotificationService notificationService;
 
@@ -31,7 +36,8 @@ class NotificationServiceTest {
 
         notificationService = new NotificationService(
                 notificationRepository,
-                clock);
+                clock,
+                eventPublisher);
     }
 
     @Test
@@ -52,6 +58,7 @@ class NotificationServiceTest {
         assertEquals(StatutLecture.NON_LUE, notification.getStatutLecture());
         assertEquals(StatutEnvoi.EN_ATTENTE, notification.getStatutEnvoi());
         assertEquals(0, notification.getNbTentatives());
+        verify(eventPublisher).publishEvent(any(NotificationCreeeEvent.class));
         assertEquals(
                 Instant.parse("2027-01-01T10:00:00Z")
                         .atZone(ZoneOffset.UTC)

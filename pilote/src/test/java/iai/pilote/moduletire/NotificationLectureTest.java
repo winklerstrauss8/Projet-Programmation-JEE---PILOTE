@@ -13,6 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
+import org.springframework.context.ApplicationEventPublisher;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
@@ -20,6 +21,9 @@ class NotificationLectureTest {
 
     @Mock
     private NotificationRepository notificationRepository;
+
+    @Mock
+    private ApplicationEventPublisher eventPublisher;
 
     private NotificationService notificationService;
 
@@ -31,7 +35,8 @@ class NotificationLectureTest {
 
         notificationService = new NotificationService(
                 notificationRepository,
-                clock);
+                clock,
+                eventPublisher);
     }
 
     @Test

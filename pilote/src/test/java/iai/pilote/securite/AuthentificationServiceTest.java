@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import java.util.Optional;
@@ -48,12 +49,12 @@ class AuthentificationServiceTest {
 
     @Test
     void doitRetournerUnJetonPourUnUtilisateurValide() {
-        Utilisateur utilisateur = new Utilisateur();
-        utilisateur.setUsername("josiane");
-        utilisateur.setMotDePasseHash("HASH_BCRYPT");
-        utilisateur.setRoleGlobal(RoleGlobal.COLLABORATEUR);
-        utilisateur.setActif(true);
-        utilisateur.setDoitChangerMotDePasse(true);
+        Utilisateur utilisateur = mock(Utilisateur.class);
+        when(utilisateur.getUsername()).thenReturn("josiane");
+        when(utilisateur.getMotDePasseHash()).thenReturn("HASH_BCRYPT");
+        when(utilisateur.getRoleGlobal()).thenReturn(RoleGlobal.COLLABORATEUR);
+        when(utilisateur.isActif()).thenReturn(true);
+        when(utilisateur.isDoitChangerMotDePasse()).thenReturn(true);
 
         when(utilisateurRepository.findByUsername("josiane"))
                 .thenReturn(Optional.of(utilisateur));
@@ -78,11 +79,9 @@ class AuthentificationServiceTest {
 
     @Test
     void doitRefuserUnMotDePasseIncorrect() {
-        Utilisateur utilisateur = new Utilisateur();
-        utilisateur.setUsername("josiane");
-        utilisateur.setMotDePasseHash("HASH_BCRYPT");
-        utilisateur.setRoleGlobal(RoleGlobal.COLLABORATEUR);
-        utilisateur.setActif(true);
+        Utilisateur utilisateur = mock(Utilisateur.class);
+        when(utilisateur.getMotDePasseHash()).thenReturn("HASH_BCRYPT");
+        when(utilisateur.isActif()).thenReturn(true);
 
         when(utilisateurRepository.findByUsername("josiane"))
                 .thenReturn(Optional.of(utilisateur));

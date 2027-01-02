@@ -3,6 +3,7 @@ package iai.pilote.moduletire;
 import java.time.Clock;
 import java.time.LocalDateTime;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,12 +12,15 @@ public class NotificationService {
 
     private final NotificationRepository notificationRepository;
     private final Clock clock;
+    private final ApplicationEventPublisher eventPublisher;
 
     public NotificationService(
             NotificationRepository notificationRepository,
-            Clock clock) {
+            Clock clock,
+            ApplicationEventPublisher eventPublisher) {
         this.notificationRepository = notificationRepository;
         this.clock = clock;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -46,7 +50,12 @@ public class NotificationService {
         notification.setStatutEnvoi(StatutEnvoi.EN_ATTENTE);
         notification.setNbTentatives(0);
 
-        return notificationRepository.save(notification);
+        Notification notificationEnregistree =
+                notificationRepository.save(notification);
+        eventPublisher.publishEvent(new NotificationCreeeEvent(
+                notificationEnregistree.getIdNotification()));
+
+        return notificationEnregistree;
     }
 
     @Transactional
