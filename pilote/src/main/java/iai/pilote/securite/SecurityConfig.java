@@ -7,6 +7,7 @@ import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.http.HttpMethod;
 
 @Configuration
 public class SecurityConfig {
@@ -30,6 +31,10 @@ public class SecurityConfig {
                     .hasAnyRole("DIRECTION", "COLLABORATEUR")
                     .requestMatchers(HttpMethod.PUT, "/api/v1/notifications/*/lecture")
                     .hasAnyRole("DIRECTION", "COLLABORATEUR")
+                    .requestMatchers(HttpMethod.POST, "/api/v1/organisations")
+                    .hasAnyRole("DIRECTION", "COLLABORATEUR")
+                    .requestMatchers(HttpMethod.GET, "/api/v1/organisations/**")
+                    .authenticated()
                     .anyRequest()
                     .authenticated())
             .oauth2ResourceServer(oauth2 -> oauth2
