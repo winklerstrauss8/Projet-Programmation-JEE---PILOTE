@@ -2,6 +2,7 @@ package iai.pilote.securite;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -25,6 +26,10 @@ public class SecurityConfig {
                             "/v3/api-docs/**",
                             "/swagger-ui/**")
                     .permitAll()
+                    .requestMatchers(HttpMethod.POST, "/api/v1/notifications")
+                    .hasAnyRole("DIRECTION", "COLLABORATEUR")
+                    .requestMatchers(HttpMethod.PUT, "/api/v1/notifications/*/lecture")
+                    .hasAnyRole("DIRECTION", "COLLABORATEUR")
                     .anyRequest()
                     .authenticated())
             .oauth2ResourceServer(oauth2 -> oauth2
